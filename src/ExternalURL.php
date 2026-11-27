@@ -31,7 +31,7 @@ class ExternalURL extends DBVarchar
                 }
             }
 
-            return rtrim(http_build_url($parts), '/');
+            return rtrim(URLBuilder::build([], $parts), '/');
         }
 
         return '';
@@ -138,7 +138,7 @@ class ExternalURL extends DBVarchar
                 // this causes errors!
                 // $parts = array_filter($defaults, fn ($default) => ! isset($parts[$part]));
 
-                $this->value = rtrim(http_build_url($defaults, $parts), '/');
+                $this->value = rtrim(URLBuilder::build($defaults, $parts), '/');
             } else {
                 $this->value = '';
             }

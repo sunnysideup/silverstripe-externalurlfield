@@ -4,7 +4,7 @@
 
 Provides a `DBField` and `FormField` for handling external URLs.
 
-Validate and tidy urls as they are captured from users. Configuration is highly flexible. Makes use of php's `parse_url` and `http_build_url` to do the actual work.
+Validate and tidy urls as they are captured from users. Configuration is highly flexible. Makes use of php's `parse_url` and a small built-in URL builder to do the actual work.
 
 ## Installation
 
@@ -16,7 +16,7 @@ composer require sunnysideup/silverstripe-externalurlfield "*@stable"
 
 ## Requirements
 
-Makes use of the `http_build_url` function from the [PECL pecl_http library](http://php.net/manual/en/ref.http.php). However the module's composer requirements include a [PHP fallback/shim/polyfill](https://github.com/jakeasmith/http_build_url). The composer replacement does check for the presence of `http_build_url`.
+URLs are rebuilt by the module's own `URLBuilder` class; no PECL extension or extra package is needed.
 
 -   SilverStripe ^4 || ^5
 

@@ -236,6 +236,6 @@ class ExternalURLField extends UrlField
         // this causes errors!
         // $parts = array_filter($defaults, fn ($default) => ! isset($parts[$part]));
 
-        return rtrim(http_build_url($defaults, $parts), '/');
+        return rtrim(URLBuilder::build($defaults, $parts), '/');
     }
 }
