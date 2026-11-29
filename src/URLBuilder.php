@@ -11,7 +11,7 @@ namespace Sunnysideup\ExternalURLField;
  */
 final class URLBuilder
 {
-    private const ALLOWED_SCHEMES = ['http', 'https'];
+    private const array ALLOWED_SCHEMES = ['http', 'https'];
 
     /**
      * Parts in $parts replace the ones in $defaults.
