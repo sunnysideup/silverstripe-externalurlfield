@@ -76,7 +76,7 @@ class ExternalURL extends DBVarchar
     public function Path()
     {
         if ($this->value) {
-            return trim((string) parse_url((string) $this->URL(), PHP_URL_PATH), '/');
+            return trim((string) parse_url($this->URL(), PHP_URL_PATH), '/');
         }
 
         return '';
@@ -102,7 +102,7 @@ class ExternalURL extends DBVarchar
     {
         if ($this->value) {
             // this is output in templates, so it must be escaped.
-            return Convert::raw2xml((string) $this->URL());
+            return Convert::raw2xml($this->URL());
         }
 
         return '';

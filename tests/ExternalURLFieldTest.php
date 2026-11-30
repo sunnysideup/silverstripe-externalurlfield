@@ -89,7 +89,7 @@ class ExternalURLFieldTest extends SapphireTest
     public function testValidation()
     {
         $field = ExternalURLField::create('URL', 'URL');
-        $validator = RequiredFieldsValidator::create();
+        RequiredFieldsValidator::create();
 
         $field->setValue(
             'http://username:password@www.hostname.com:81/path?arg=value#anchor'
