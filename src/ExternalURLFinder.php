@@ -25,7 +25,7 @@ class ExternalURLFinder
             $domainWWW = $domain;
             $domainNoWWW = substr((string) $domain, 4);
         } else {
-            $domainWWW = 'www' . $domain;
+            $domainWWW = 'www.' . $domain;
             $domainNoWWW = $domain;
         }
 
