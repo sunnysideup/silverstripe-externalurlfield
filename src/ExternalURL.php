@@ -55,8 +55,7 @@ class ExternalURL extends DBVarchar
     public function DomainShort()
     {
         if ($this->value) {
-            $parsedUrl = parse_url($this->URL());
-            $host = $parsedUrl['host'] ?? '';
+            $host = parse_url($this->URL(), PHP_URL_HOST);
             // Remove 'www.' if present.
             $domain = preg_replace('/^www\./', '', $host);
             return $domain;
